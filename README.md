@@ -44,12 +44,12 @@ A modern, full-stack expense tracking application built with Next.js, TypeScript
 - **Server Components**: Leverages Next.js App Router and Server Components for performance
 - **Database Optimization**: MongoDB with proper indexing and query optimization
 - **Code Quality**: ESLint and Prettier for consistent code formatting
-- **Middleware Protection**: Protected routes with authentication middleware
+- **Proxy Protection**: Protected routes with Next.js Proxy and authentication
 
 ## Tech Stack
 
 ### Frontend
-- **Framework**: Next.js 14+ (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **UI Components**: Custom component library built with Radix UI primitives
@@ -120,7 +120,7 @@ public/                        # Static assets
 ## Installation & Setup
 
 ### Prerequisites
-- Node.js 18+ or higher
+- Node.js 20.9.0 or higher
 - npm or yarn package manager
 - MongoDB instance (local or Atlas)
 - Git
