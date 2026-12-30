@@ -14,9 +14,14 @@ import {
 interface Props {
   currentYear: number;
   currentMonth: number;
+  allowFutureExpenses: boolean;
 }
 
-export function FilterControls({ currentYear, currentMonth }: Props) {
+export function FilterControls({
+  currentYear,
+  currentMonth,
+  allowFutureExpenses,
+}: Props) {
   const router = useRouter();
   const [month, setMonth] = useState(currentMonth.toString());
   const [year, setYear] = useState(currentYear.toString());
@@ -31,7 +36,10 @@ export function FilterControls({ currentYear, currentMonth }: Props) {
   }));
 
   const currentYearNum = new Date().getFullYear();
-  const years = Array.from({ length: 5 }, (_, i) => (currentYearNum - i).toString());
+  const years = Array.from(
+    { length: allowFutureExpenses ? 6 : 5 },
+    (_, i) => (currentYearNum + (allowFutureExpenses ? 1 : 0) - i).toString()
+  );
 
   return (
     <div className="flex items-center gap-2">

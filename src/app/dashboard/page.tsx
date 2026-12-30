@@ -75,7 +75,11 @@ export default async function Dashboard({ searchParams }: Props) {
 
         <div className="flex flex-wrap items-center gap-3">
           <TodayButton year={year} month={month} />
-          <DashboardFilters year={year} month={month} />
+          <DashboardFilters
+            year={year}
+            month={month}
+            allowFutureExpenses={allowFutureExpenses}
+          />
           <ClientLink href={`/expenses/${year}/${month}`}>
             <Button variant="outline" className="h-9 border-border px-4 text-sm font-medium hover:bg-secondary">
               View Ledger

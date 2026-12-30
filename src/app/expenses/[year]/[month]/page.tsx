@@ -66,7 +66,11 @@ export default async function ExpensesPage({ params, searchParams }: Props) {
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3 border border-border bg-card p-3">
-        <FilterControls currentYear={year} currentMonth={month} />
+        <FilterControls
+          currentYear={year}
+          currentMonth={month}
+          allowFutureExpenses={allowFutureExpenses}
+        />
         <MultiSelectDropdown
           label="Category"
           options={expenseTypes.map(({ name }) => name)}

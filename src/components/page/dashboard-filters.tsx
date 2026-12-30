@@ -11,6 +11,7 @@ const MONTHS = [
 interface Props {
   year: number;
   month: number;
+  allowFutureExpenses?: boolean;
 }
 
 /** Standalone "Today" button — always occupies space, invisible when already on current month */
@@ -34,7 +35,7 @@ export function TodayButton({ year, month }: Props) {
 }
 
 /** Month navigator — prev chevron · Month Year · next chevron */
-export function DashboardFilters({ year, month }: Props) {
+export function DashboardFilters({ year, month, allowFutureExpenses = false }: Props) {
   const router = useRouter();
   const now = new Date();
 
@@ -55,6 +56,14 @@ export function DashboardFilters({ year, month }: Props) {
   }
 
   const isCurrentMonth = year === now.getFullYear() && month === now.getMonth() + 1;
+  const isLastAllowedMonth =
+    year === now.getFullYear() + 1 && month === 12;
+  const isFutureMonth =
+    year > now.getFullYear() ||
+    (year === now.getFullYear() && month > now.getMonth() + 1);
+  const isNextDisabled = allowFutureExpenses
+    ? isLastAllowedMonth
+    : isCurrentMonth || isFutureMonth;
 
   return (
     <div className="flex items-center border border-border bg-card">
@@ -71,7 +80,7 @@ export function DashboardFilters({ year, month }: Props) {
 
       <button
         onClick={next}
-        disabled={isCurrentMonth}
+        disabled={isNextDisabled}
         className="flex h-9 w-9 items-center justify-center text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground disabled:cursor-not-allowed disabled:opacity-30"
       >
         <ChevronRight className="h-4 w-4" />
