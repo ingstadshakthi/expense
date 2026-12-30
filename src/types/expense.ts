@@ -1,4 +1,4 @@
-import { type Schema } from "mongoose";
+import { type Types } from "mongoose";
 
 export interface ExpenseData {
   id?: string;
@@ -11,5 +11,5 @@ export interface ExpenseData {
 }
 
 export interface UserExpenseData extends ExpenseData {
-  userId: Schema.Types.ObjectId;
+  userId: Types.ObjectId;
 }

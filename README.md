@@ -120,7 +120,7 @@ public/                        # Static assets
 ## Installation & Setup
 
 ### Prerequisites
-- Node.js 20.9.0 or higher
+- Node.js 20.19.0 or higher
 - npm or yarn package manager
 - MongoDB instance (local or Atlas)
 - Git

@@ -20,8 +20,8 @@ export const ExpenseDB = {
     type Query = {
       userId: mongoose.Types.ObjectId;
       date: { $gte: Date; $lte: Date };
-      expenseType?: { $in: string[] };
-      paymentType?: { $in: string[] };
+      expenseType?: { $in: mongoose.Types.ObjectId[] };
+      paymentType?: { $in: mongoose.Types.ObjectId[] };
     };
 
     const query: Query = {
@@ -37,7 +37,7 @@ export const ExpenseDB = {
       })
         .select("_id")
         .lean();
-      query.expenseType = { $in: expenseTypeDocs.map(doc => doc._id as string) };
+      query.expenseType = { $in: expenseTypeDocs.map(doc => doc._id) };
     }
 
     // ✅ Resolve paymentType names → ObjectIds
@@ -48,7 +48,7 @@ export const ExpenseDB = {
       })
         .select("_id")
         .lean();
-      query.paymentType = { $in: paymentTypeDocs.map(doc => doc._id as string) };
+      query.paymentType = { $in: paymentTypeDocs.map(doc => doc._id) };
     }
 
     const total = await Expense.countDocuments(query);
@@ -86,7 +86,7 @@ export const ExpenseDB = {
     return await Expense.findOneAndUpdate(
       { _id: objectId, userId },
       { $set: data },
-      { new: true }
+      { returnDocument: "after" }
     ).exec();
   },
 

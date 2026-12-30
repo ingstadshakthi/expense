@@ -20,7 +20,7 @@ export async function updateExpenseTypeById(
   return ExpenseType.findOneAndUpdate(
     { _id: objectId, user: userId },
     { $set: data },
-    { new: true }
+    { returnDocument: "after" }
   );
 }
 
@@ -49,7 +49,7 @@ export async function updatePaymentTypeById(
   return PaymentType.findOneAndUpdate(
     { _id: objectId, user: userId },
     { $set: data },
-    { new: true }
+    { returnDocument: "after" }
   );
 }
 

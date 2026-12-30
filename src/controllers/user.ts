@@ -32,7 +32,7 @@ export async function updateUser(
         ...(data.name !== undefined && { name: data.name }),
         ...(data.budget !== undefined && { budget: Math.max(0, data.budget) }),
       },
-      { new: true }
+      { returnDocument: "after" }
     ).select("-__v -createdAt -updatedAt");
 
     if (!updatedUser) {

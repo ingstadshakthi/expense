@@ -66,7 +66,10 @@ export async function onExpenseCreate(data: {
     const user = await getUser();
     if (!user) return { success: false, message: "Unauthorized" };
 
-    const result = await createExpense({ ...data, userId: user.id });
+    const result = await createExpense({
+      ...data,
+      userId: new mongoose.Types.ObjectId(user.id),
+    });
 
     if (result.success) {
       revalidatePath("/dashboard");
@@ -86,7 +89,7 @@ export async function onExpenseUpdate(id: string, data: ExpenseData): Promise<Ac
     const user = await getUser();
     if (!user) return { success: false, message: "Unauthorized" };
 
-    const result = await updateExpense(user.id, id, data);
+    const result = await updateExpense(new mongoose.Types.ObjectId(user.id), id, data);
 
     if (result.success) {
       revalidatePath("/expenses");

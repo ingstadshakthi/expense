@@ -13,11 +13,12 @@ import {
   upsertPaymentType,
 } from "./service";
 import { ActionResponse } from "@/types/response";
+import mongoose from "mongoose";
 
 export async function getUserExpenseTypes() {
   const user = await getUser();
   if (!user) return [];
-  return getUserExpenseTypesService(user.id);
+  return getUserExpenseTypesService(new mongoose.Types.ObjectId(user.id));
 }
 
 export async function onExpenseTypeDelete(id: string): Promise<ActionResponse> {
@@ -25,7 +26,7 @@ export async function onExpenseTypeDelete(id: string): Promise<ActionResponse> {
     const user = await getUser();
     if (!user) return { success: false, message: "Unauthorized" };
 
-    const result = await deleteExpenseType(id, user.id);
+    const result = await deleteExpenseType(id, new mongoose.Types.ObjectId(user.id));
     if (result.success) revalidatePath("/profile/expense");
 
     return result;
@@ -43,7 +44,7 @@ export async function onExpenseTypeUpsert(
     const user = await getUser();
     if (!user) return { success: false, message: "Unauthorized" };
 
-    const result = await upsertExpenseType(user.id, data, id);
+    const result = await upsertExpenseType(new mongoose.Types.ObjectId(user.id), data, id);
     if (result.success) revalidatePath("/profile/expense");
 
     return result;
@@ -56,7 +57,7 @@ export async function onExpenseTypeUpsert(
 export async function getUserPaymentTypes() {
   const user = await getUser();
   if (!user) return [];
-  return getUserPaymentTypesService(user.id);
+  return getUserPaymentTypesService(new mongoose.Types.ObjectId(user.id));
 }
 
 export async function onPaymentTypeDelete(id: string): Promise<ActionResponse> {
@@ -64,7 +65,7 @@ export async function onPaymentTypeDelete(id: string): Promise<ActionResponse> {
     const user = await getUser();
     if (!user) return { success: false, message: "Unauthorized" };
 
-    const result = await deletePaymentType(id, user.id);
+    const result = await deletePaymentType(id, new mongoose.Types.ObjectId(user.id));
     if (result.success) revalidatePath("/profile/payment");
 
     return result;
@@ -82,7 +83,7 @@ export async function onPaymentTypeUpsert(
     const user = await getUser();
     if (!user) return { success: false, message: "Unauthorized" };
 
-    const result = await upsertPaymentType(user.id, data, id);
+    const result = await upsertPaymentType(new mongoose.Types.ObjectId(user.id), data, id);
     if (result.success) revalidatePath("/profile/payment");
 
     return result;
