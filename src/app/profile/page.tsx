@@ -18,6 +18,7 @@ export default async function ProfilePage() {
           email: user.email,
           image: user.image,
           budget: user.budget,
+          allowFutureExpenses: user.allowFutureExpenses ?? false,
         }}
       />
     </main>

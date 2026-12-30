@@ -38,6 +38,7 @@ interface Props {
   paymentTypeFilter: string[];
   expenseTypes?: Array<{ id: string; name: string }>;
   paymentTypes?: Array<{ id: string; name: string }>;
+  allowFutureExpenses: boolean;
 }
 
 export function ExpenseContent(props: Props) {
@@ -51,6 +52,7 @@ export function ExpenseContent(props: Props) {
     paymentTypeFilter,
     expenseTypes = [],
     paymentTypes = [],
+    allowFutureExpenses,
   } = props;
   const [editingExpense, setEditingExpense] = useState<ExpenseDTO | null>(null);
   const [isEditOpen, setIsEditOpen] = useState(false);
@@ -214,6 +216,7 @@ export function ExpenseContent(props: Props) {
           }}
           expenseTypes={expenseTypes}
           paymentTypes={paymentTypes}
+          allowFutureExpenses={allowFutureExpenses}
           onSubmit={handleEditSubmit}
           isSubmitting={isSubmitting}
         />

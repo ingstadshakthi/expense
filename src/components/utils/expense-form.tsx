@@ -52,6 +52,7 @@ interface Props {
   onSubmit: (data: ExpenseData) => Promise<void>;
   isSubmitting?: boolean;
   isLoadingOptions?: boolean;
+  allowFutureExpenses?: boolean;
 }
 
 export function ExpenseFormDialog({
@@ -63,6 +64,7 @@ export function ExpenseFormDialog({
   onSubmit,
   isSubmitting = false,
   isLoadingOptions = false,
+  allowFutureExpenses = false,
 }: Props) {
   const [shortName, setShortName] = useState("");
   const [description, setDescription] = useState("");
@@ -192,7 +194,7 @@ export function ExpenseFormDialog({
                     onSelect={(selectedDate: Date | undefined) => {
                       if (selectedDate) setDate(selectedDate);
                     }}
-                    disabled={(date: Date) => date > new Date()}
+                    disabled={(date: Date) => !allowFutureExpenses && date > new Date()}
                     required
                   />
                 </SelectContent>

@@ -6,6 +6,7 @@ export interface IUser extends Document {
   email: string | null;
   image: string | null;
   budget: number;
+  allowFutureExpenses: boolean;
 }
 
 const UserSchema: Schema<IUser> = new Schema(
@@ -14,6 +15,7 @@ const UserSchema: Schema<IUser> = new Schema(
     email: { type: String, required: true, unique: true, index: true },
     image: { type: String, default: null },
     budget: { type: Number, default: 0, min: 0 },
+    allowFutureExpenses: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

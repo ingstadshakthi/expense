@@ -18,7 +18,7 @@ export default async function Dashboard({ searchParams }: Props) {
   const year = params.year ? parseInt(params.year) : now.getFullYear();
   const month = params.month ? parseInt(params.month) : now.getMonth() + 1;
 
-  const [stats, [expenseTypes, paymentTypes]] = await Promise.all([
+  const [stats, [expenseTypes, paymentTypes, allowFutureExpenses]] = await Promise.all([
     getDashboardData(year, month),
     getUserExpensePaymentDetails(),
   ]);
@@ -81,7 +81,11 @@ export default async function Dashboard({ searchParams }: Props) {
               View Ledger
             </Button>
           </ClientLink>
-          <AddExpenseButton onLoadExpenseType={expenseTypes} onLoadPaymentType={paymentTypes} />
+          <AddExpenseButton
+            onLoadExpenseType={expenseTypes}
+            onLoadPaymentType={paymentTypes}
+            allowFutureExpenses={allowFutureExpenses}
+          />
         </div>
       </div>
 

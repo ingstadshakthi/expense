@@ -42,6 +42,7 @@ export default async function ExpensesPage({ params, searchParams }: Props) {
     page,
     expenseTypes,
     paymentTypes,
+    allowFutureExpenses,
     expenseTypeFilter,
     paymentTypeFilter,
   } = filteredResponse;
@@ -56,7 +57,11 @@ export default async function ExpensesPage({ params, searchParams }: Props) {
             {format(new Date(year, month - 1), "MMMM yyyy")}
           </h1>
         </div>
-        <AddExpenseButton onLoadExpenseType={expenseTypes} onLoadPaymentType={paymentTypes} />
+        <AddExpenseButton
+          onLoadExpenseType={expenseTypes}
+          onLoadPaymentType={paymentTypes}
+          allowFutureExpenses={allowFutureExpenses}
+        />
       </div>
 
       {/* Filters */}
@@ -86,6 +91,7 @@ export default async function ExpensesPage({ params, searchParams }: Props) {
         paymentTypeFilter={paymentTypeFilter}
         expenseTypes={expenseTypes}
         paymentTypes={paymentTypes}
+        allowFutureExpenses={allowFutureExpenses}
       />
     </div>
   );

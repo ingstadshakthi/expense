@@ -48,12 +48,6 @@ const ExpenseSchema: Schema<IExpense> = new Schema(
       type: Date,
       required: true,
       default: Date.now,
-      validate: {
-        validator: function (value: Date) {
-          return value <= new Date();
-        },
-        message: "Expense date cannot be in the future",
-      },
     },
   },
   { timestamps: true }

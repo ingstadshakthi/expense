@@ -6,9 +6,11 @@ import { logger } from "@/lib/logger";
 import { getErrorMessage } from "@/lib/utils";
 import {
   getUserExpenseTypes as getUserExpenseTypesService,
+  type ExpenseTypeDTO,
   deleteExpenseType,
   upsertExpenseType,
   getUserPaymentTypes as getUserPaymentTypesService,
+  type PaymentTypeDTO,
   deletePaymentType,
   upsertPaymentType,
 } from "./service";
@@ -93,10 +95,16 @@ export async function onPaymentTypeUpsert(
   }
 }
 
-export async function getUserExpensePaymentDetails() {
+export async function getUserExpensePaymentDetails(): Promise<
+  [ExpenseTypeDTO[], PaymentTypeDTO[], boolean]
+> {
+  const user = await getUser();
+  if (!user) return [[], [], false];
+
+  const userId = new mongoose.Types.ObjectId(user.id);
   const [expenseTypes, paymentTypes] = await Promise.all([
-    getUserExpenseTypes(),
-    getUserPaymentTypes(),
+    getUserExpenseTypesService(userId),
+    getUserPaymentTypesService(userId),
   ]);
-  return [expenseTypes, paymentTypes];
+  return [expenseTypes, paymentTypes, user.allowFutureExpenses ?? false];
 }

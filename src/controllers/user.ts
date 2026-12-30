@@ -18,7 +18,7 @@ export async function getUser(): Promise<IUser | null> {
 }
 
 export async function updateUser(
-  data: Partial<{ name: string; budget: number }>
+  data: Partial<{ name: string; budget: number; allowFutureExpenses: boolean }>
 ): Promise<{ success: boolean; message: string }> {
   try {
     const [session] = await Promise.all([auth(), connectDB()]);
@@ -31,6 +31,9 @@ export async function updateUser(
       {
         ...(data.name !== undefined && { name: data.name }),
         ...(data.budget !== undefined && { budget: Math.max(0, data.budget) }),
+        ...(data.allowFutureExpenses !== undefined && {
+          allowFutureExpenses: data.allowFutureExpenses,
+        }),
       },
       { returnDocument: "after" }
     ).select("-__v -createdAt -updatedAt");

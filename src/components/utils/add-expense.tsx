@@ -22,14 +22,20 @@ interface PaymentType {
 interface Props {
   onLoadExpenseType?: ExpenseType[];
   onLoadPaymentType?: PaymentType[];
+  allowFutureExpenses?: boolean;
 }
 
-export function AddExpenseButton({ onLoadExpenseType = [], onLoadPaymentType = [] }: Props) {
+export function AddExpenseButton({
+  onLoadExpenseType = [],
+  onLoadPaymentType = [],
+  allowFutureExpenses = false,
+}: Props) {
   const [open, setOpen] = useState(false);
   const [loadingForm, setLoadingForm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [expenseTypes, setExpenseTypes] = useState<ExpenseType[]>(onLoadExpenseType);
   const [paymentTypes, setPaymentTypes] = useState<PaymentType[]>(onLoadPaymentType);
+  const [canAddFutureExpenses, setCanAddFutureExpenses] = useState(allowFutureExpenses);
 
   async function onFormOpen() {
     if (submitting) return;
@@ -38,9 +44,10 @@ export function AddExpenseButton({ onLoadExpenseType = [], onLoadPaymentType = [
     if (onLoadExpenseType.length === 0 || onLoadPaymentType.length === 0) {
       setLoadingForm(true);
       try {
-        const [expense, payment] = await getUserExpensePaymentDetails();
+        const [expense, payment, futureExpensesAllowed] = await getUserExpensePaymentDetails();
         setExpenseTypes(expense);
         setPaymentTypes(payment);
+        setCanAddFutureExpenses(futureExpensesAllowed);
       } finally {
         setLoadingForm(false);
       }
@@ -81,6 +88,7 @@ export function AddExpenseButton({ onLoadExpenseType = [], onLoadPaymentType = [
           onSubmit={onAddExpense}
           isSubmitting={submitting}
           isLoadingOptions={loadingForm}
+          allowFutureExpenses={canAddFutureExpenses}
         />
       )}
     </>

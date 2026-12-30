@@ -5,6 +5,8 @@ import { ActionResponse } from "@/types/response";
 import { logger } from "@/lib/logger";
 import { getErrorMessage } from "@/lib/utils";
 import { ExpenseData, UserExpenseData } from "@/types/expense";
+import { User } from "@/models/User";
+import { connectDB } from "@/lib/db";
 
 export interface ExpenseDTO {
   id: string;
@@ -14,6 +16,17 @@ export interface ExpenseDTO {
   expenseType: string;
   paymentType: string;
   date: Date;
+}
+
+const FUTURE_DATE_DISABLED_MESSAGE =
+  "Future-dated expenses are disabled. Enable this option in Profile Settings to add this date.";
+
+async function canUseExpenseDate(userId: mongoose.Types.ObjectId, date: Date): Promise<boolean> {
+  if (date <= new Date()) return true;
+
+  await connectDB();
+  const user = await User.findById(userId).select("allowFutureExpenses").lean();
+  return user?.allowFutureExpenses ?? false;
 }
 
 function extractDocId(data: unknown) {
@@ -78,6 +91,10 @@ export async function getExpenseById(
  */
 export async function createExpense(data: UserExpenseData): Promise<ActionResponse> {
   try {
+    if (!(await canUseExpenseDate(data.userId, data.date))) {
+      return { success: false, message: FUTURE_DATE_DISABLED_MESSAGE };
+    }
+
     const created = await ExpenseDB.create(data);
     return created
       ? { success: true, message: "Expense created successfully" }
@@ -96,6 +113,10 @@ export async function updateExpense(
   recordId: string,
   data: ExpenseData
 ): Promise<ActionResponse> {
+  if (!(await canUseExpenseDate(userId, data.date))) {
+    return { success: false, message: FUTURE_DATE_DISABLED_MESSAGE };
+  }
+
   const updated = await ExpenseDB.update(userId, recordId, data);
 
   if (!updated) {

@@ -8,6 +8,7 @@ import { updateUser } from "@/controllers/user";
 import { revalidateProfilePage } from "./actions";
 import { Loader2, Check } from "lucide-react";
 import { toast } from "sonner";
+import { Checkbox } from "@/components/ui/checkbox";
 
 interface ProfileClientProps {
   user: {
@@ -16,6 +17,7 @@ interface ProfileClientProps {
     email: string | null;
     image: string | null;
     budget: number;
+    allowFutureExpenses: boolean;
   };
 }
 
@@ -30,9 +32,16 @@ export function ProfileClient({ user }: ProfileClientProps) {
   const [originalBudget, setOriginalBudget] = useState(
     user.budget > 0 ? user.budget.toLocaleString("en-IN") : ""
   );
+  const [allowFutureExpenses, setAllowFutureExpenses] = useState(user.allowFutureExpenses);
+  const [originalAllowFutureExpenses, setOriginalAllowFutureExpenses] = useState(
+    user.allowFutureExpenses
+  );
 
   const parseBudget = (val: string) => parseInt(val.replace(/,/g, ""), 10) || 0;
-  const hasChanges = name !== originalName || budget !== originalBudget;
+  const hasChanges =
+    name !== originalName ||
+    budget !== originalBudget ||
+    allowFutureExpenses !== originalAllowFutureExpenses;
 
   function handleBudgetChange(e: React.ChangeEvent<HTMLInputElement>) {
     const raw = e.target.value.replace(/[^0-9]/g, "");
@@ -51,12 +60,14 @@ export function ProfileClient({ user }: ProfileClientProps) {
       const result = await updateUser({
         name: name.trim() || undefined,
         budget: budgetNum,
+        allowFutureExpenses,
       });
 
       if (result.success) {
         const formatted = budgetNum > 0 ? budgetNum.toLocaleString("en-IN") : "";
         setOriginalName(name.trim() || "");
         setOriginalBudget(formatted);
+        setOriginalAllowFutureExpenses(allowFutureExpenses);
         setBudget(formatted);
 
         setSaved(true);
@@ -142,6 +153,26 @@ export function ProfileClient({ user }: ProfileClientProps) {
             </p>
           </div>
         )}
+
+        <div className="h-px bg-border" />
+
+        {/* Future Expenses */}
+        <div className="flex items-start gap-3">
+          <Checkbox
+            id="allowFutureExpenses"
+            checked={allowFutureExpenses}
+            onCheckedChange={checked => setAllowFutureExpenses(checked === true)}
+            className="mt-0.5"
+          />
+          <div className="space-y-1">
+            <Label htmlFor="allowFutureExpenses" className="cursor-pointer text-sm font-medium">
+              Allow future-dated expenses
+            </Label>
+            <p className="text-xs text-muted-foreground/60">
+              When enabled, you can record expenses dated after today.
+            </p>
+          </div>
+        </div>
 
         {/* Actions */}
         <div className="flex items-center gap-3 pt-2 border-t border-border">

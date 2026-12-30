@@ -23,6 +23,7 @@ A modern, full-stack expense tracking application built with Next.js, TypeScript
 
 ### Core Features
 - **Expense Management**: Create, read, update, and delete expenses with detailed information
+- **Future Expenses**: Optionally enable future-dated expenses from profile settings (disabled by default)
 - **Monthly Dashboard**: View expenses organized by month and year
 - **Expense Filtering**: Filter expenses by type and payment method
 - **Pagination**: Navigate through large expense datasets efficiently

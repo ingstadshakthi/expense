@@ -30,10 +30,18 @@ export async function getExpenseData({ param, searchParam }: Props) {
   const page = Number(searchParam.page) || 1;
   const limit = 20;
   const { expenseType, paymentType } = searchParam;
-  const [{ records, totalPages }, [expenseTypes, paymentTypes]] = await Promise.all([
-    getExpensesByMonth(year, month, page, limit, expenseType?.split(","), paymentType?.split(",")),
-    getUserExpensePaymentDetails(),
-  ]);
+  const [{ records, totalPages }, [expenseTypes, paymentTypes, allowFutureExpenses]] =
+    await Promise.all([
+      getExpensesByMonth(
+        year,
+        month,
+        page,
+        limit,
+        expenseType?.split(","),
+        paymentType?.split(",")
+      ),
+      getUserExpensePaymentDetails(),
+    ]);
   return {
     records,
     totalPages,
@@ -42,6 +50,7 @@ export async function getExpenseData({ param, searchParam }: Props) {
     page,
     expenseTypes,
     paymentTypes,
+    allowFutureExpenses,
     expenseTypeFilter: expenseType?.split(",") ?? [],
     paymentTypeFilter: paymentType?.split(",") ?? [],
   };
